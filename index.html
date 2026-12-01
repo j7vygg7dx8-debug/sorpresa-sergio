@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Sergio, con amor de Paula</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at top, #65152e, #100509);
+            color: #f5d9a6;
+            font-family: Georgia, serif;
+            text-align: center;
+        }
+
+        .contenedor {
+            position: relative;
+            z-index: 1;
+            max-width: 650px;
+            margin: auto;
+            padding: 50px 25px;
+        }
+
+        h1 {
+            font-size: 55px;
+            font-style: italic;
+        }
+
+        p {
+            font-size: 21px;
+            line-height: 1.8;
+        }
+
+        .corazon {
+            font-size: 100px;
+            color: #ff315d;
+            text-shadow: 0 0 35px #ff315d;
+            animation: latido 1.3s infinite;
+        }
+
+        @keyframes latido {
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        button, .musica {
+            display: inline-block;
+            background: #a92548;
+            color: white;
+            border: 1px solid #e7c58c;
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        #carta {
+            display: none;
+            animation: aparecer 2s;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .flotante {
+            position: fixed;
+            bottom: -50px;
+            color: #ff416c;
+            pointer-events: none;
+            animation: subir linear infinite;
+        }
+
+        @keyframes subir {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        .firma {
+            font-size: 35px;
+            font-style: italic;
+            color: #f5d9a6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <p>ENTRE MILLONES DE PERSONAS...</p>
+
+        <div class="corazon">♥</div>
+
+        <h1>Sergio</h1>
+
+        <p>Mi corazón te eligió a ti.</p>
+
+        <button id="boton" onclick="abrirCarta()">
+            Abre mi corazón ♡
+        </button>
+
+        <div id="carta">
+
+            <h1>Te amo</h1>
+
+            <p>
+                No sé cuántas vidas existan,
+                pero si tuviera la oportunidad
+                de vivirlas todas, en cada una
+                de ellas desearía encontrarte.
+            </p>
+
+            <p>
+                Te amo por quien eres, por lo que
+                despiertas en mí y por esa manera
+                tan especial en la que tu existencia
+                hace más bonita la mía.
+            </p>
+
+            <p>
+                No te prometo una historia perfecta,
+                pero sí un amor sincero, unas manos
+                que quieran sostener las tuyas y un
+                corazón que desee caminar a tu lado,
+                incluso cuando el camino sea difícil.
+            </p>
+
+            <p>
+                Quisiera que pudieras mirarte
+                por un instante a través de mis ojos,
+                para que comprendieras lo maravilloso
+                que es para mí tenerte en mi vida.
+            </p>
+
+            <p>
+                Si algún día dudas de lo importante
+                que eres para mí, vuelve a este
+                pequeño rincón que hice para ti.
+                Aquí encontrarás una verdad que
+                quiero que nunca olvides.
+            </p>
+
+            <h2>
+                De todas las casualidades de la vida,
+                tú eres mi favorita.
+            </h2>
+
+            <p>
+                Y si el tiempo me permitiera
+                volver a elegir, volvería a
+                elegirte a ti, una y mil veces.
+            </p>
+
+            <p>
+                Hoy, mañana y siempre.
+            </p>
+
+            <div class="firma">
+                Con todo mi amor,<br>
+                Paula
+            </div>
+
+            <p>♥ ∞ ♥</p>
+
+            <a class="musica"
+               href="https://www.youtube.com/results?search_query=Franco+De+Vita+Te+Amo+oficial"
+               target="_blank"
+               rel="noopener">
+                ♫ Escucha nuestra canción
+            </a>
+
+            <p>Te amo — Franco de Vita</p>
+
+        </div>
+
+    </div>
+
+    <script>
+        function abrirCarta() {
+            document.getElementById("carta").style.display = "block";
+            document.getElementById("boton").style.display = "none";
+        }
+
+        for (let i = 0; i < 35; i++) {
+            const corazon = document.createElement("div");
+
+            corazon.className = "flotante";
+            corazon.innerHTML = i % 3 === 0 ? "♡" : "♥";
+
+            corazon.style.left = Math.random() * 100 + "vw";
+            corazon.style.fontSize = (15 + Math.random() * 30) + "px";
+            corazon.style.animationDuration = (5 + Math.random() * 8) + "s";
+            corazon.style.animationDelay = (-Math.random() * 10) + "s";
+
+            document.body.appendChild(corazon);
+        }
+    </script>
+
+</body>
+</html>
